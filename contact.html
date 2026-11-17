@@ -30,10 +30,6 @@
     h1 { max-width:760px; margin-bottom:22px; font-size:clamp(2.7rem,6vw,5.2rem); line-height:1.06; letter-spacing:-.055em; }
     .hero p { max-width:640px; font-size:1.13rem; color:#cce0e4; }
     .buttons { display:flex; flex-wrap:wrap; gap:13px; margin-top:31px; }
-    .button { display:inline-block; padding:13px 19px; border-radius:6px; font-weight:700; text-decoration:none; background:#60d1cd; color:#08212b; transition:transform .15s,background .15s; }
-    .button:hover,.button:focus-visible { transform:translateY(-2px); background:#86e5e1; }
-    .button-outline { border:1px solid #78969f; background:transparent; color:#fff; }
-    .button-outline:hover,.button-outline:focus-visible { background:#1b4250; }
     .hero-logo { width:min(390px,100%); aspect-ratio:1; margin:auto; overflow:hidden; }
     .hero-logo img { display:block; width:100%; height:100%; transform:scale(2.2); }
     section { padding:84px 0; }
@@ -70,6 +66,7 @@
     @media(max-width:480px) { nav { align-items:flex-start; flex-direction:column; padding:20px 0; gap:12px; } .navlinks { gap:18px; } }
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .button { transition:none; } }
   </style>
+  <link rel="stylesheet" href="/assets/actions.css">
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>

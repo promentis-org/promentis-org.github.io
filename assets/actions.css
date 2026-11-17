@@ -1,0 +1,63 @@
+/* Promentis actions share the signal teal and deep blue of the brand mark. */
+.button {
+  --action-fill: #69d9d1;
+  --action-ink: #082632;
+  --action-border: #69d9d1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  min-block-size: 48px;
+  padding: 0.65rem 1.05rem;
+  border: 1px solid var(--action-border);
+  border-radius: 9px;
+  background: var(--action-fill);
+  color: var(--action-ink);
+  box-shadow: inset 0 1px #ffffff48, 0 3px 9px #07182236;
+  font: inherit;
+  font-weight: 750;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+.button::after {
+  content: "";
+  flex: none;
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+}
+.button:hover:not(:disabled) {
+  --action-fill: #96ebe4;
+  --action-border: #96ebe4;
+  transform: none;
+}
+.button:focus-visible {
+  outline: 2px solid #69d9d1;
+  outline-offset: 4px;
+  transform: none;
+}
+.contact-form .button:focus-visible { outline-color: #097c7b; }
+.button:active:not(:disabled) { box-shadow: inset 0 2px 5px #07182235; }
+.button.button-outline {
+  --action-fill: #ffffff08;
+  --action-ink: #e1f5f4;
+  --action-border: #799ba4;
+  background: var(--action-fill);
+  color: var(--action-ink);
+  border-color: var(--action-border);
+  box-shadow: none;
+}
+.button.button-outline:hover {
+  --action-fill: #1b4250;
+  --action-border: #9ecbd0;
+  background: var(--action-fill);
+}
+.contact-form .button {
+  border: 1px solid var(--action-border);
+  font-weight: 750;
+}
+.button:disabled::after { opacity: 0.45; }
+@media (prefers-reduced-motion: reduce) { .button { transition: none; } }
