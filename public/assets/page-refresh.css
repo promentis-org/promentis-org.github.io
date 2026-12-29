@@ -10,8 +10,15 @@
   gap:8px;
   font:600 15px/1.35 system-ui,sans-serif;
 }
-#page-update [role=status]:empty {position:absolute;width:1px;height:1px;overflow:hidden}
-#page-update [role=status]:not(:empty) {
+#page-update [role=status]:empty,
+#page-update [role=status].announcement {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+}
+#page-update [role=status]:not(:empty):not(.announcement) {
   max-width:22em;
   padding:10px 15px;
   border-radius:12px;

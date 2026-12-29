@@ -26,14 +26,13 @@
   }
 
   let probing = false;
-  let applying = false;
   let pageChanged = false;
-  let baseline;
-  let current;
-  let options = {};
-  const announce = message => { status.textContent = message; };
+  const announce = message => {
+    status.classList.toggle('announcement', message === 'Page update available');
+    status.textContent = message;
+  };
   function display() {
-    const available = pageChanged || current !== baseline;
+    const available = pageChanged;
     if (available === button.hidden) {
       button.hidden = !available;
       announce(available ? 'Page update available' : '');
@@ -41,45 +40,26 @@
   }
 
   async function check() {
-    if (document.hidden || probing || applying) return;
+    if (document.hidden || probing) return;
     probing = true;
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 5500);
-    const session = options;
     try {
-      const headers = {};
-      const invite = view === '/professional-feedback' && new URLSearchParams(location.search).get('invite');
-      if (invite && /^[A-Za-z0-9_-]{43}$/.test(invite)) headers['X-Invitation'] = invite;
-      const init = {cache:'no-store', credentials:'same-origin', mode:'same-origin', redirect:'error', referrerPolicy:'no-referrer', signal:controller.signal, headers};
-      const response = await (session.probe || fetch)(endpoint, init);
+      const init = {cache:'no-store', credentials:'same-origin', mode:'same-origin', redirect:'error', referrerPolicy:'no-referrer', signal:controller.signal};
+      const response = await fetch(endpoint, init);
       if (!response.ok) return;
       const data = await response.json();
-      if (session !== options || applying || !/^[0-9a-f]{24}$/.test(data.page)) return;
+      if (!/^[0-9a-f]{24}$/.test(data.page)) return;
       revision ??= data.page;
       pageChanged = data.page !== revision;
-      if (/^[0-9a-f]{64}$/.test(data.records)) {
-        current = data.records;
-        baseline ??= current;
-      }
       display();
     } catch { /* Offline, sign-in and temporary failures leave the tab alone. */ }
     finally {
       clearTimeout(timeout);
       probing = false;
-      if (session !== options) void check();
     }
   }
-  window.pageRefresh = {
-    connect(next = {}) {
-      options = next;
-      baseline = current = undefined;
-      display();
-      void check();
-    }
-  };
-
   function hasDraft() {
-    if (document.querySelector('#invitation-result:not([hidden])')) return true;
     return Array.from(document.querySelectorAll('form input:not([type=hidden]), form textarea, form select')).some(field => {
       if (field.disabled || field.readOnly) return false;
       if (field.type === 'checkbox' || field.type === 'radio') return field.checked !== field.defaultChecked;
@@ -89,25 +69,11 @@
   }
 
   button.addEventListener('click', async () => {
-    if (applying) return;
-    if (options.busy?.() || document.querySelector('form button[type=submit]:disabled')) {
+    if (document.querySelector('form button[type=submit]:disabled')) {
       announce('Please wait for the current action to finish.');
       return;
     }
-    if (!pageChanged && options.read) {
-      const seen = current;
-      const session = options;
-      applying = true;
-      button.setAttribute('aria-busy','true');
-      try {
-        if (await session.read() === false) throw Error();
-        if (session === options) baseline = seen;
-        display();
-      } catch { announce('Update unavailable. Try again.'); }
-      finally { applying = false; button.removeAttribute('aria-busy'); }
-      return;
-    }
-    if (hasDraft() && !confirm('Refreshing will discard your form entries or invitation link. Refresh anyway?')) return;
+    if (hasDraft() && !confirm('Refreshing will discard your form entries. Refresh anyway?')) return;
     try {
       history.replaceState({...history.state, pageReadingPosition:{view, top:scrollY, left:scrollX, at:Date.now()}}, '');
     } catch { /* The browser can restore its default scroll position. */ }
