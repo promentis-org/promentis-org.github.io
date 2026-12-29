@@ -1,6 +1,7 @@
 (() => {
   'use strict';
-  const {view, revision} = document.currentScript.dataset;
+  const {view} = document.currentScript.dataset;
+  let revision;
   const endpoint = '/api/page-version?view=' + encodeURIComponent(view);
   const panel = document.createElement('div');
   panel.id = 'page-update';
@@ -54,6 +55,7 @@
       if (!response.ok) return;
       const data = await response.json();
       if (session !== options || applying || !/^[0-9a-f]{24}$/.test(data.page)) return;
+      revision ??= data.page;
       pageChanged = data.page !== revision;
       if (/^[0-9a-f]{64}$/.test(data.records)) {
         current = data.records;
