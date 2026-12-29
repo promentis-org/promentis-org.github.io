@@ -1,0 +1,42 @@
+#page-update {
+  position:fixed;
+  z-index:1000;
+  inset:auto max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) auto;
+  max-width:calc(100vw - 32px);
+  display:flex;
+  flex-wrap:wrap;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:8px;
+  font:600 15px/1.35 system-ui,sans-serif;
+}
+#page-update [role=status]:empty {position:absolute;width:1px;height:1px;overflow:hidden}
+#page-update [role=status]:not(:empty) {
+  max-width:22em;
+  padding:10px 15px;
+  border-radius:12px;
+  background:white;
+  color:var(--navy,#0b2130);
+  box-shadow:0 3px 18px #061f2d30;
+}
+#page-update button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:46px;
+  gap:9px;
+  margin:0;
+  padding:0 19px;
+  color:white;
+  background:var(--navy,#0b2130);
+  font:inherit;
+  border-radius:32px;
+  border:1px solid #ffffffaa;
+  cursor:pointer;
+  box-shadow:0 5px 18px #061f2d35;
+}
+#page-update button[hidden] {display:none}
+#page-update button:is(:hover,:focus-visible) {background:#175850}
+#page-update button:focus-visible {outline:3px solid #56cec5;outline-offset:3px}
+#page-update svg {color:var(--accent,#60d1cd)}
+body:has(#page-update button:not([hidden])) {padding-bottom:calc(72px + env(safe-area-inset-bottom))}
