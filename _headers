@@ -1,0 +1,2 @@
+/assets/*
+  Cache-Control: public, no-cache, must-revalidate

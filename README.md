@@ -1,6 +1,6 @@
 # Promentis website
 
-Landing page for Promentis Inc. The home page is `index.html`, the dedicated contact page is `contact.html`, and the contact endpoint is a Cloudflare Pages Function in `functions/api/contact.js`. There is no build step or package dependency.
+Landing page for Promentis Inc. The home page is `public/index.html`, the dedicated contact page is `public/contact.html`, and the contact endpoint is a Cloudflare Pages Function in `functions/api/contact.js`. There is no build step or package dependency.
 
 ## Cloudflare Pages
 
@@ -24,3 +24,11 @@ LIMIT 50;
 ```
 
 The form does not email or notify the team. Check D1 regularly for new inquiries. Visitors are asked to avoid including personal health information.
+
+## Page updates
+
+Maintain browser content in `public/`. Keep server code, project documentation and schema files outside that directory. The existing Cloudflare Pages project keeps its repository-root output setting. The final internal rewrite in `_redirects` serves only `public/` files at the original URLs. Leave `/api/*` with Pages Functions.
+
+The production branch is `main`. Validate changes in a branch preview before promoting them. No custom build command or service restart is needed. Check the page, its linked assets, and `/api/page-version?view=%2F` on both deployments. Failed Pages builds keep the prior version in service.
+
+Each page includes `/assets/page-refresh.css` and the deferred `/assets/page-refresh.js` script with its canonical path in `data-view`. Register new pages and related API modules in `functions/api/page-version.js`. The probe follows local script imports, styles, fonts and images from that page and caches completed fingerprints per deployed asset binding. Visible tabs check every six seconds and wait for an explicit Refresh click.
